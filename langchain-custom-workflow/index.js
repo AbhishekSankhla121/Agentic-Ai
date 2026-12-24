@@ -85,6 +85,7 @@ const graph = new StateGraph(MessagesAnnotation)
 .addNode("tool_node",toolNode)
 .addEdge("__start__","agent")
 .addConditionalEdges("agent",shoudContinue)
+.addEdge("tool_node","agent")
 .compile()
 
 app.post("/chat",async(req,res)=>{
